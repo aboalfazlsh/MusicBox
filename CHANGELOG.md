@@ -51,3 +51,6 @@
 ## 1.6.0
 - Added: network indicator and stop button, timeouts, data saver, new smart mixes, play stats, resume last track
 - Changed: search uses only the selected source
+
+## 1.6.1
+- Fixed: cover art from audio files and online tracks now shows in lists, queue and player

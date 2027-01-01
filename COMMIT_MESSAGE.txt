@@ -1,5 +1,1 @@
-feat: v1.6.0 network guard and smart mixes
-
-- show network activity with stop button; time out stalled requests
-- add data saver and resume last track
-- rebuild smart mix using artists, favorites, plays and skips
+fix: v1.6.1 show cover art in lists, queue and player

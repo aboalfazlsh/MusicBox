@@ -91,3 +91,4 @@ body{background:radial-gradient(ellipse at 78% -10%,#26315a55,transparent 38%),r
 #net{position:fixed;z-index:220;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--accent);border-radius:14px;padding:8px 14px;font-size:13px}
 #net[hidden]{display:none}#net button,.mixes button{background:var(--accent);color:#111;border:0;border-radius:10px;padding:8px 14px;font:inherit}
 .mixes{display:grid;gap:10px}.saver .online-result img{display:none}
+.hasart{color:transparent!important}.artwork.hasart button{color:#111}
