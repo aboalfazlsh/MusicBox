@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -87,65 +88,38 @@ fun MiniPlayer(
     }
 
     Surface(
-        tonalElevation = 3.dp,
-        shadowElevation = 6.dp,
-        modifier = modifier.fillMaxWidth().pointerInput(Unit) {
-            var x = 0f
-            var y = 0f
-            detectDragGestures(
-                onDragStart = { x = 0f; y = 0f },
-                onDrag = { change, d -> x += d.x; y += d.y; change.consume() },
-                onDragEnd = {
-                    when {
-                        y < -60f && -y > kotlin.math.abs(x) -> onExpand()
-                        x < -100f -> viewModel.next()
-                        x > 100f -> viewModel.previous()
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        shape = RoundedCornerShape(18.dp),
+        shadowElevation = 8.dp,
+        modifier = modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)
+            .pointerInput(Unit) {
+                var x = 0f
+                var y = 0f
+                detectDragGestures(
+                    onDragStart = { x = 0f; y = 0f },
+                    onDrag = { change, d -> x += d.x; y += d.y; change.consume() },
+                    onDragEnd = {
+                        when {
+                            y < -60f && -y > kotlin.math.abs(x) -> onExpand()
+                            x < -100f -> viewModel.next()
+                            x > 100f -> viewModel.previous()
+                        }
                     }
-                }
-            )
-        }
-    ) {
-        Column {
-            LinearProgressIndicator(
-                progress = { progress },
-                modifier = Modifier.fillMaxWidth().height(2.dp)
-            )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().clickable { onExpand() }.padding(8.dp)
-            ) {
-                SongArtwork(
-                    song = current,
-                    modifier = Modifier.size(48.dp).clip(RoundedCornerShape(8.dp))
                 )
-                Column(
-                    modifier = Modifier.weight(1f).padding(horizontal = 12.dp)
-                ) {
-                    Text(
-                        text = current.title,
-                        style = MaterialTheme.typography.titleSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    val subtitle = current.subtitle
-                    if (subtitle.isNotBlank()) {
-                        Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+            }
+    ) {
+        Column(Modifier.clickable { onExpand() }) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(8.dp)) {
+                SongArtwork(current, Modifier.size(54.dp).clip(RoundedCornerShape(12.dp)))
+                Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                    Text(current.title, style = MaterialTheme.typography.titleSmall,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(current.subtitle, style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                IconButton(onClick = { viewModel.previous() }) {
-                    Icon(Icons.Filled.SkipPrevious, contentDescription = "قبلی")
-                }
-                IconButton(onClick = { viewModel.togglePlayPause() }) {
-                    Icon(
-                        imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                        contentDescription = if (isPlaying) "توقف" else "پخش"
-                    )
+                FilledIconButton(onClick = { viewModel.togglePlayPause() }) {
+                    Icon(if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                        contentDescription = if (isPlaying) "توقف" else "پخش")
                 }
                 IconButton(onClick = { viewModel.next() }) {
                     Icon(Icons.Filled.SkipNext, contentDescription = "بعدی")
@@ -154,6 +128,10 @@ fun MiniPlayer(
                     Icon(Icons.Filled.PlaylistPlay, contentDescription = "صف پخش")
                 }
             }
+            LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp).height(3.dp)
+            )
         }
     }
 }

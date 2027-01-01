@@ -1,6 +1,6 @@
-feat(player): v1.1.0 player fixes and gestures
+feat(player): v1.2.0 redesigned player and queue
 
-- add mini player swipe gestures, play/shuffle buttons, clear upcoming
-- show queue as bottom sheet; show app version; persist favorites
-- fix seek jitter, reorder lost after shuffle, silent playback errors
-- handle audio focus and headphone unplug; back returns to home tab
+- redesign mini player and full player
+- add drag-to-reorder and search in queue
+- add sleep timer and restore last queue and position
+- show version 1.2.0 in full player and home

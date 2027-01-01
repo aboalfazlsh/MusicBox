@@ -93,13 +93,59 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
     private val _repeatMode = MutableStateFlow(RepeatMode.OFF)
     val repeatMode: StateFlow<RepeatMode> = _repeatMode.asStateFlow()
 
+    private val _sleepMinutes = MutableStateFlow(0)
+    val sleepMinutes: StateFlow<Int> = _sleepMinutes.asStateFlow()
+    private var sleepJob: kotlinx.coroutines.Job? = null
+
+    /** خاموش ← ۱۵ ← ۳۰ ← ۶۰ دقیقه */
+    fun cycleSleepTimer() {
+        val next = when (_sleepMinutes.value) { 0 -> 15; 15 -> 30; 30 -> 60; else -> 0 }
+        _sleepMinutes.value = next
+        sleepJob?.cancel()
+        if (next > 0) sleepJob = viewModelScope.launch {
+            delay(next * 60_000L)
+            exoPlayer.pause()
+            _sleepMinutes.value = 0
+        }
+    }
+
+    private fun saveQueue() {
+        val array = org.json.JSONArray()
+        queueManager.queue.forEach { s ->
+            array.put(org.json.JSONObject()
+                .put("id", s.id).put("title", s.title).put("artist", s.artist)
+                .put("album", s.album).put("art", s.artworkUrl).put("url", s.streamUrl)
+                .put("path", s.localPath).put("duration", s.durationMs))
+        }
+        prefs.edit().putString("queue", array.toString())
+            .putInt("index", queueManager.currentIndex).apply()
+    }
+
+    private fun restoreQueue() {
+        val array = org.json.JSONArray(prefs.getString("queue", "[]"))
+        if (array.length() == 0) return
+        val songs = List(array.length()) { i ->
+            val o = array.getJSONObject(i)
+            fun text(k: String) = if (o.has(k)) o.getString(k) else null
+            SongItem(o.getString("id"), o.getString("title"), o.getString("artist"),
+                o.getString("album"), text("art"), text("url"), text("path"), o.getLong("duration"))
+        }
+        val position = prefs.getLong("position", 0L)
+        queueManager.setQueue(songs, prefs.getInt("index", 0))
+        publishQueueState()
+        playCurrentSong(autoPlay = false)
+        seekTo(position)
+    }
+
     init {
+        restoreQueue()
         viewModelScope.launch {
             while (true) {
                 if (exoPlayer.isPlaying) {
                     _positionMs.value = exoPlayer.currentPosition.toLong()
                     val duration = exoPlayer.duration
                     if (duration > 0) _durationMs.value = duration
+                    prefs.edit().putLong("position", _positionMs.value).apply()
                 }
                 delay(500)
             }
@@ -247,6 +293,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
         _currentSong.value = queueManager.currentSong
         _isShuffleEnabled.value = queueManager.isShuffleEnabled
         _repeatMode.value = queueManager.repeatMode
+        saveQueue()
     }
 
     override fun onCleared() {

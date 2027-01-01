@@ -1,5 +1,6 @@
 package com.musicbox.player
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -89,6 +91,8 @@ fun FullPlayer(
         modifier = modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
+            .background(androidx.compose.ui.graphics.Brush.verticalGradient(
+                listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.surface)))
             .padding(horizontal = 24.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -126,7 +130,8 @@ fun FullPlayer(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(24.dp))
+                .shadow(16.dp, RoundedCornerShape(28.dp))
+                .clip(RoundedCornerShape(28.dp))
                 .pointerInput(current.id) {
                     detectHorizontalDragGestures(
                         onDragEnd = {
@@ -214,20 +219,20 @@ fun FullPlayer(
                 )
             }
             IconButton(onClick = { viewModel.previous() }) {
-                Icon(Icons.Filled.SkipPrevious, contentDescription = "قبلی")
+                Icon(Icons.Filled.SkipPrevious, contentDescription = "قبلی", modifier = Modifier.size(38.dp))
             }
             FilledIconButton(
                 onClick = { viewModel.togglePlayPause() },
-                modifier = Modifier.size(64.dp)
+                modifier = Modifier.size(76.dp)
             ) {
                 Icon(
                     imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                     contentDescription = if (isPlaying) "توقف" else "پخش",
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.size(40.dp)
                 )
             }
             IconButton(onClick = { viewModel.next() }) {
-                Icon(Icons.Filled.SkipNext, contentDescription = "بعدی")
+                Icon(Icons.Filled.SkipNext, contentDescription = "بعدی", modifier = Modifier.size(38.dp))
             }
             IconButton(onClick = { viewModel.cycleRepeatMode() }) {
                 Icon(
@@ -262,6 +267,11 @@ fun FullPlayer(
             }
         }
 
+        val sleep by viewModel.sleepMinutes.collectAsState()
+        androidx.compose.material3.TextButton(onClick = { viewModel.cycleSleepTimer() }) {
+            Text(if (sleep == 0) "تایمر خواب: خاموش" else "تایمر خواب: $sleep دقیقه")
+        }
+        Text("نسخه $APP_VERSION", style = MaterialTheme.typography.labelSmall)
         Spacer(modifier = Modifier.height(24.dp))
     }
 }
