@@ -69,7 +69,7 @@ fun FullPlayer(
     viewModel: PlayerViewModel,
     onOpenQueue: () -> Unit,
     onClose: () -> Unit = {},
-    onDownloadClick: (SongItem) -> Unit = {},
+    onDownloadClick: ((SongItem) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val song by viewModel.currentSong.collectAsState()
@@ -80,7 +80,9 @@ fun FullPlayer(
     val isShuffle by viewModel.isShuffleEnabled.collectAsState()
     val repeatMode by viewModel.repeatMode.collectAsState()
 
-    var isLiked by remember(current?.id) { mutableStateOf(false) }
+    val favorites by viewModel.favorites.collectAsState()
+    val isLiked = current?.id in favorites
+    var seeking by remember(current?.id) { mutableStateOf<Float?>(null) }
     var dragX by remember { mutableFloatStateOf(0f) }
 
     Column(
@@ -173,12 +175,13 @@ fun FullPlayer(
         }
 
         Slider(
-            value = progress,
-            onValueChange = { fraction ->
-                if (effectiveDuration > 0) {
-                    viewModel.seekTo((fraction * effectiveDuration).toLong())
-                }
+            value = seeking ?: progress,
+            onValueChange = { seeking = it },
+            onValueChangeFinished = {
+                seeking?.let { viewModel.seekTo((it * effectiveDuration).toLong()) }
+                seeking = null
             },
+            enabled = effectiveDuration > 0,
             modifier = Modifier.fillMaxWidth()
         )
         Row(modifier = Modifier.fillMaxWidth()) {
@@ -242,15 +245,17 @@ fun FullPlayer(
             horizontalArrangement = Arrangement.SpaceEvenly,
             modifier = Modifier.fillMaxWidth()
         ) {
-            IconButton(onClick = { isLiked = !isLiked }) {
+            IconButton(onClick = { viewModel.toggleFavorite(current.id) }) {
                 Icon(
                     imageVector = if (isLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                     contentDescription = "پسندیدن",
                     tint = if (isLiked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            IconButton(onClick = { onDownloadClick(current) }) {
-                Icon(Icons.Filled.Download, contentDescription = "دانلود")
+            if (onDownloadClick != null) {
+                IconButton(onClick = { onDownloadClick(current) }) {
+                    Icon(Icons.Filled.Download, contentDescription = "دانلود")
+                }
             }
             IconButton(onClick = onOpenQueue) {
                 Icon(Icons.Filled.PlaylistPlay, contentDescription = "صف پخش")

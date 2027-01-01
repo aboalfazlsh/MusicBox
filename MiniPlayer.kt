@@ -2,6 +2,8 @@ package com.musicbox.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -87,7 +89,21 @@ fun MiniPlayer(
     Surface(
         tonalElevation = 3.dp,
         shadowElevation = 6.dp,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth().pointerInput(Unit) {
+            var x = 0f
+            var y = 0f
+            detectDragGestures(
+                onDragStart = { x = 0f; y = 0f },
+                onDrag = { change, d -> x += d.x; y += d.y; change.consume() },
+                onDragEnd = {
+                    when {
+                        y < -60f && -y > kotlin.math.abs(x) -> onExpand()
+                        x < -100f -> viewModel.next()
+                        x > 100f -> viewModel.previous()
+                    }
+                }
+            )
+        }
     ) {
         Column {
             LinearProgressIndicator(

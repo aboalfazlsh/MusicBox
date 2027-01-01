@@ -145,6 +145,10 @@ class QueueManager {
         return RemoveResult(removedCurrent, currentSong)
     }
 
+    fun clearUpcoming() {
+        while (_queue.size > currentIndex + 1) removeAt(_queue.lastIndex)
+    }
+
     fun move(from: Int, to: Int) {
         if (from !in _queue.indices || to !in _queue.indices || from == to) return
         val item = _queue.removeAt(from)
@@ -154,6 +158,10 @@ class QueueManager {
             from < currentIndex && to >= currentIndex -> currentIndex - 1
             from > currentIndex && to <= currentIndex -> currentIndex + 1
             else -> currentIndex
+        }
+        if (!isShuffleEnabled) {
+            _originalQueue.clear()
+            _originalQueue.addAll(_queue)
         }
     }
 }

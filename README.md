@@ -40,7 +40,7 @@ implementation("androidx.compose.material:material-icons-extended")
 app/src/main/java/com/musicbox/player/
 ```
 
-و همهٔ فایل‌های `.kt` این بسته را داخل آن کپی کن. بالای همهٔ فایل‌ها نوشته شده `package com.musicbox.player`. اگر پکیج برنامه‌ات چیز دیگری است (مثلاً `com.example.musicbox`)، همان خط اول **همهٔ** فایل‌ها را به پکیج خودت تغییر بده؛ مهم این است که هر ۷ فایل پکیج یکسان داشته باشند.
+و همهٔ فایل‌های `.kt` این بسته را داخل آن کپی کن. بالای همهٔ فایل‌ها نوشته شده `package com.musicbox.player`. اگر پکیج برنامه‌ات چیز دیگری است (مثلاً `com.example.musicbox`)، همان خط اول **همهٔ** فایل‌ها را به پکیج خودت تغییر بده؛ مهم این است که همهٔ فایل‌ها پکیج یکسان داشته باشند.
 
 ## قدم ۳ — اتصال در MainActivity
 
@@ -58,7 +58,7 @@ MusicAppRoot(
 )
 ```
 
-حالا تب‌های اصلی (خانه، آنلاین، دانلودها، کتابخانه) با نوار پایین و با کشیدن انگشت جابه‌جا می‌شوند و دیگر لازم نیست برای هر صفحه منوی سه‌خط را باز کنی. آن منو را نگه دار ولی فقط برای تنظیمات و «درباره»؛ تب‌های اصلی را از آن بردار.
+حالا تب‌های اصلی (خانه، آنلاین، دانلودها، کتابخانه) با نوار پایین و با کشیدن انگشت جابه‌جا می‌شوند و دیگر لازم نیست برای هر صفحه منوی سه‌خط را باز کنی. منوی سه‌خط و Drawer قبلی را حذف کن.
 
 ## قدم ۴ — اتصال لیست آهنگ‌ها به پخش‌کننده
 
@@ -93,20 +93,19 @@ viewModel.addToQueue(song, playNext = true)  // پخش بعدی
 ## محدودیت‌های صادقانهٔ این نسخه
 
 - جابه‌جایی ترتیب در صف با دکمه‌های بالا/پایین انجام می‌شود، نه با کشیدن؛ کشیدن واقعی نیازمند یک کتابخانهٔ جدا برای Reorderable است و می‌شود در نسخهٔ بعد اضافه کرد.
-- دکمهٔ لایک در پخش‌کنندهٔ کامل فعلاً فقط نمایش همان لحظه است و ذخیره نمی‌شود.
 - دکمهٔ دانلود در پخش‌کننده جای اتصال گذاشته شده و خودش چیزی دانلود نمی‌کند.
 - پخش در این بسته داخل خود برنامه است؛ کنترل از اعلان اندروید، MediaSession و ادامهٔ پخش بعد از کشته‌شدن برنامه هنوز پیاده نشده و مرحلهٔ بعدی است.
 - اگر مدت آهنگ از سرور نیاید، زمان کل صفر نشان داده می‌شود و نوار پیشرفت غیرفعال می‌ماند.
 
-## کامیت گیت
+## نسخهٔ 1.1.0
 
-اول `git status` بزن و مطمئن شو فایل‌های اضافی مثل APK یا zip خود برنامه را تصادفی کامیت نکرده‌ای؛ فقط فایل‌های سورس جدید و تغییرات `build.gradle` را اضافه کن:
+در `app/build.gradle.kts` داخل `defaultConfig`:
 
-```bash
-git status
-git add .
-git commit -m "feat(player): redesign navigation and add expandable queue player" -m "- replace drawer-only navigation with bottom navigation and swipe (HorizontalPager)" -m "- add persistent mini player above bottom navigation" -m "- add expandable full player sheet with artwork swipe and seek" -m "- implement independent queue with shuffle, repeat, play-next and reorder" -m "- keep playback running when switching tabs or dismissing the full player"
-git push
+```kotlin
+versionCode = 2 // اگر عدد فعلی‌ات ۲ یا بیشتر است، یکی به آن اضافه کن
+versionName = "1.1.0"
 ```
 
-اگر روی شاخهٔ دیگری کار می‌کنی، قبل از پوش، نام شاخه را با `git branch` چک کن.
+وابستگی لازم: `androidx.activity:activity-compose` (معمولاً از قبل هست).
+
+پیام کامیت: `git commit -F COMMIT_MESSAGE.txt`

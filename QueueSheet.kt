@@ -70,7 +70,13 @@ fun QueueSheet(
             return@Column
         }
 
-        LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 500.dp)) {
+        TextButton(
+            onClick = { viewModel.clearUpcoming() },
+            enabled = currentIndex < queue.lastIndex
+        ) { Text("پاک‌کردن بعدی‌ها (${queue.lastIndex - currentIndex} آهنگ)") }
+
+        val listState = androidx.compose.foundation.lazy.rememberLazyListState(currentIndex)
+        LazyColumn(state = listState, modifier = Modifier.fillMaxWidth().heightIn(max = 500.dp)) {
             itemsIndexed(
                 items = queue,
                 key = { index, item -> "${index}_${item.id}" }

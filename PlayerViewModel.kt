@@ -19,10 +19,18 @@ import kotlinx.coroutines.launch
  */
 class PlayerViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val exoPlayer: ExoPlayer = ExoPlayer.Builder(application).build().also { player ->
+    private val exoPlayer: ExoPlayer = ExoPlayer.Builder(application).setHandleAudioBecomingNoisy(true)
+        .setAudioAttributes(androidx.media3.common.AudioAttributes.Builder()
+            .setUsage(androidx.media3.common.C.USAGE_MEDIA)
+            .setContentType(androidx.media3.common.C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
+        .build().also { player ->
         player.addListener(object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 _isPlaying.value = isPlaying
+            }
+
+            override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                _error.value = "پخش این آهنگ ممکن نشد (${error.errorCodeName})"
             }
 
             override fun onPlaybackStateChanged(playbackState: Int) {
@@ -34,6 +42,32 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private val queueManager = QueueManager()
+
+    private val _error = MutableStateFlow<String?>(null)
+    val error: StateFlow<String?> = _error.asStateFlow()
+    fun clearError() { _error.value = null }
+
+    private val prefs = application.getSharedPreferences("player", 0)
+    private val _favorites = MutableStateFlow(prefs.getStringSet("fav", emptySet()).orEmpty().toSet())
+    val favorites: StateFlow<Set<String>> = _favorites.asStateFlow()
+    fun toggleFavorite(id: String) {
+        _favorites.value = if (id in _favorites.value) _favorites.value - id else _favorites.value + id
+        prefs.edit().putStringSet("fav", _favorites.value).apply()
+    }
+
+    /** دکمهٔ «پخش تصادفی» برای یک لیست. */
+    fun playShuffled(songs: List<SongItem>) {
+        if (songs.isEmpty()) return
+        queueManager.setQueue(songs, songs.indices.random())
+        queueManager.enableShuffle()
+        publishQueueState()
+        playCurrentSong()
+    }
+
+    fun clearUpcoming() {
+        queueManager.clearUpcoming()
+        publishQueueState()
+    }
 
     private val _currentSong = MutableStateFlow<SongItem?>(null)
     val currentSong: StateFlow<SongItem?> = _currentSong.asStateFlow()
@@ -99,7 +133,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
 
     /** بعدی دستی؛ حتی در حالت تکرار یک آهنگ هم به آهنگ بعد می‌رود. */
     fun next() {
-        val nextSong = queueManager.playNext(manual = true)
+        val nextSong = queueManager.playNext(manual = true) ?: queueManager.jumpTo(0)
         if (nextSong == null) {
             exoPlayer.pause()
             exoPlayer.seekTo(0)
@@ -151,6 +185,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun removeFromQueue(index: Int) {
+        val wasPlaying = exoPlayer.playWhenReady
         val result = queueManager.removeAt(index)
         publishQueueState()
         when {
@@ -161,7 +196,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
                 _positionMs.value = 0L
                 _durationMs.value = 0L
             }
-            result.removedCurrent -> playCurrentSong()
+            result.removedCurrent -> playCurrentSong(wasPlaying)
         }
     }
 
@@ -189,17 +224,21 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    private fun playCurrentSong() {
+    private fun playCurrentSong(autoPlay: Boolean = true) {
         val song = queueManager.currentSong ?: return
-        val uri = song.playableUri ?: return
+        _error.value = null
         exoPlayer.stop()
         exoPlayer.clearMediaItems()
-        exoPlayer.setMediaItem(MediaItem.fromUri(uri))
-        exoPlayer.prepare()
-        exoPlayer.play()
         _positionMs.value = 0L
         _durationMs.value = song.durationMs
-        _isPlaying.value = true
+        val uri = song.playableUri
+        if (uri.isNullOrBlank()) {
+            _error.value = "این آهنگ لینک پخش ندارد"
+            return
+        }
+        exoPlayer.setMediaItem(MediaItem.fromUri(uri))
+        exoPlayer.prepare()
+        exoPlayer.playWhenReady = autoPlay
     }
 
     private fun publishQueueState() {

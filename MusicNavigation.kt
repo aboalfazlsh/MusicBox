@@ -75,8 +75,19 @@ fun MusicAppRoot(
 
     val fullPlayerSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
+    androidx.activity.compose.BackHandler(enabled = pagerState.currentPage != 0) {
+        scope.launch { pagerState.animateScrollToPage(0) }
+    }
+
+    val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
+    val error by viewModel.error.collectAsState()
+    androidx.compose.runtime.LaunchedEffect(error) {
+        error?.let { snackbar.showSnackbar(it); viewModel.clearError() }
+    }
+
     Scaffold(
         modifier = modifier,
+        snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },
         bottomBar = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 if (currentSong != null) {
@@ -106,7 +117,11 @@ fun MusicAppRoot(
             modifier = Modifier.padding(paddingValues).fillMaxSize()
         ) { page ->
             when (tabs[page]) {
-                MainTab.HOME -> homeContent()
+                MainTab.HOME -> Column {
+                    Text("MusicBox • نسخه $APP_VERSION", Modifier.padding(12.dp),
+                        style = MaterialTheme.typography.labelMedium)
+                    homeContent()
+                }
                 MainTab.ONLINE -> onlineContent()
                 MainTab.DOWNLOADS -> downloadsContent()
                 MainTab.LIBRARY -> libraryContent()
@@ -128,14 +143,8 @@ fun MusicAppRoot(
     }
 
     if (showQueue) {
-        Dialog(onDismissRequest = { showQueue = false }) {
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                tonalElevation = 6.dp,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                QueueSheet(viewModel = viewModel)
-            }
+        ModalBottomSheet(onDismissRequest = { showQueue = false }) {
+            QueueSheet(viewModel = viewModel)
         }
     }
 }
