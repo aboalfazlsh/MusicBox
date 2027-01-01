@@ -1,12 +1,29 @@
 {
-  "name":"MusicBox - موزیک پلیر",
-  "short_name":"MusicBox",
-  "description":"موزیک پلیر شخصی و آنلاین",
-  "start_url":"./",
-  "display":"standalone",
-  "background_color":"#090d18",
-  "theme_color":"#101a2a",
-  "dir":"rtl",
-  "lang":"fa",
-  "icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]
+ "name": "MusicBox - موزیک پلیر",
+ "short_name": "MusicBox",
+ "description": "موزیک پلیر شخصی و آنلاین",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#090d18",
+ "theme_color": "#101a2a",
+ "dir": "rtl",
+ "lang": "fa",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
 }

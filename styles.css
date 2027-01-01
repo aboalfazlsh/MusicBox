@@ -42,3 +42,16 @@ body{background:radial-gradient(ellipse at 78% -10%,#26315a55,transparent 38%),r
  #ytBox{bottom:calc(175px + env(safe-area-inset-bottom))}
 }
 @media(max-width:760px){.track-row{grid-template-columns:22px minmax(0,1fr) 38px auto}}
+
+/* 1.4: mobile logo and full-screen player */
+.top-logo,#fullClose{display:none}
+@media(max-width:900px){
+ .top-logo{display:flex;align-items:center;gap:7px;direction:ltr}
+ .top-logo img{width:30px;height:30px;border-radius:9px}
+ .topbar .crumb{display:none}
+ .player.full{top:0;display:flex!important;flex-direction:column;justify-content:center;gap:24px;padding:24px}
+ .player.full #fullClose{display:block;position:absolute;top:calc(14px + env(safe-area-inset-top));background:none;font-size:34px}
+ .player.full .now-playing{flex-direction:column;text-align:center;width:100%}
+ .player.full .mini-art{width:min(70vw,300px);height:min(70vw,300px);font-size:90px;border-radius:28px}
+ .player.full .player-center{width:100%}
+}

@@ -37,3 +37,7 @@
 ## 1.3.0
 - Fixed: tapping a track row plays it; mobile player overflowing the screen
 - Added: edit/delete track, queue removal, lock-screen controls, search fallback with error details, Audius key
+
+
+## 1.4.0
+- Added: add-or-download dialog, optional relay for Audius/iTunes, recently played, library sorting, full-screen mobile player, mobile logo and icons
