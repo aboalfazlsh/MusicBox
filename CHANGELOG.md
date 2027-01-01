@@ -32,3 +32,8 @@
 - Fixed: local file/folder import
 - Added: folder memory and rescan, Audius and YouTube full-track search, in-app version
 - Changed: service worker is network-first so updates show up
+
+
+## 1.3.0
+- Fixed: tapping a track row plays it; mobile player overflowing the screen
+- Added: edit/delete track, queue removal, lock-screen controls, search fallback with error details, Audius key
