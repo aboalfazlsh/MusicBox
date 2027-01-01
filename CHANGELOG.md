@@ -26,3 +26,9 @@
 ### Notes
 - Online discovery uses the public iTunes Search API and only offers previews where supplied by the catalog.
 - Smart Mix is a local metadata-based recommender, not cloud AI.
+
+
+## 1.2.0
+- Fixed: local file/folder import
+- Added: folder memory and rescan, Audius and YouTube full-track search, in-app version
+- Changed: service worker is network-first so updates show up
