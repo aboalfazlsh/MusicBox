@@ -41,3 +41,9 @@
 
 ## 1.4.0
 - Added: add-or-download dialog, optional relay for Audius/iTunes, recently played, library sorting, full-screen mobile player, mobile logo and icons
+
+
+## 1.5.0
+- Added: Spotify-style mini and full player, queue sheet, shuffle/repeat modes, bottom tabs, swipe gestures
+- Fixed: shuffle and previous ignored the queue; playlist view lost on favorite; duplicate tracks on import
+- Removed: unused Android (Kotlin) files

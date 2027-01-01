@@ -1,5 +1,5 @@
-const CACHE='musicbox-v1-4-0';
-const FILES=['./','./index.html','./styles.css','./app.js','./manifest.json','./icon.png','./icon-192.png'];
+const CACHE='musicbox-v1-5-0';
+const FILES=['./','./index.html','./styles.css','./app.js','./player.js','./manifest.json','./icon.png','./icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // network first for app files, cache only when offline

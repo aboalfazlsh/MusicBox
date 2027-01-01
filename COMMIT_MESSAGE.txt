@@ -1,6 +1,6 @@
-feat(player): v1.2.0 redesigned player and queue
+feat: v1.5.0 new player, queue and tab navigation
 
-- redesign mini player and full player
-- add drag-to-reorder and search in queue
-- add sleep timer and restore last queue and position
-- show version 1.2.0 in full player and home
+- redesign mini and full player with SVG icons and cover
+- add queue sheet, shuffle, repeat modes, bottom tabs and swipes
+- fix shuffle/previous ignoring queue and playlist view reset
+- remove unused Kotlin files
