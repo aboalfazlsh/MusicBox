@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.6.0';
 const audio=$('#audio');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let tracks=[],playlists=[],queue=[],current=-1,shuffle=false,repeat=false,activeView='home',sleepTimer=null,toastTimer;

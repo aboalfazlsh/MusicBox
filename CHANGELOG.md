@@ -47,3 +47,7 @@
 - Added: Spotify-style mini and full player, queue sheet, shuffle/repeat modes, bottom tabs, swipe gestures
 - Fixed: shuffle and previous ignored the queue; playlist view lost on favorite; duplicate tracks on import
 - Removed: unused Android (Kotlin) files
+
+## 1.6.0
+- Added: network indicator and stop button, timeouts, data saver, new smart mixes, play stats, resume last track
+- Changed: search uses only the selected source

@@ -1,6 +1,5 @@
-feat: v1.5.0 new player, queue and tab navigation
+feat: v1.6.0 network guard and smart mixes
 
-- redesign mini and full player with SVG icons and cover
-- add queue sheet, shuffle, repeat modes, bottom tabs and swipes
-- fix shuffle/previous ignoring queue and playlist view reset
-- remove unused Kotlin files
+- show network activity with stop button; time out stalled requests
+- add data saver and resume last track
+- rebuild smart mix using artists, favorites, plays and skips
