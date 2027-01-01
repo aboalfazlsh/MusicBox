@@ -1,25 +1,30 @@
-# MusicBox
+# MusicBox v1.1
 
-A Persian RTL responsive music player PWA. Static HTML/CSS/JS; deployable to GitHub Pages.
+موزیک‌پلیر شخصی فارسی با طراحی واکنش‌گرا، پخش فایل‌های محلی و کشف موسیقی آنلاین.
 
-## Run locally
+## اجرا
+- فایل‌های پروژه را روی GitHub Pages یا یک وب‌سرور استاتیک منتشر کنید.
+- برای نصب به‌صورت PWA، سایت باید از HTTPS باز شود.
+- فایل‌های محلی با انتخاب فایل/پوشه به کتابخانه اضافه می‌شوند و در مرورگر با IndexedDB نگهداری می‌شوند.
 
-Open `index.html` in a modern browser. For install/offline PWA support, serve the folder over HTTPS or localhost (for example `python -m http.server 8000`).
+## امکانات
+- پخش فایل‌های صوتی محلی و لینک مستقیم صوتی
+- مدیریت کتابخانه، علاقه‌مندی‌ها و پلی‌لیست‌ها
+- افزودن/حذف آهنگ‌ها از پلی‌لیست و پخش کامل پلی‌لیست
+- صف پخش، Shuffle، Repeat، تایمر خواب و اکولایزر
+- جست‌وجوی کتابخانه و کشف آنلاین آهنگ از iTunes Search API
+- پیش‌نمایش آهنگ‌های در دسترس و لینک به صفحه رسمی منبع
+- ساخت میکس پیشنهادی بر اساس شباهت هنرمند/آلبوم/عنوان در کتابخانه
+- ذخیره اطلاعات آنلاین و پلی‌لیست‌ها در LocalStorage و فایل‌های محلی در IndexedDB
+- پوسته تیره/روشن، طراحی جدید موبایل و آیکون اختصاصی
 
-## Features in this starter
+## محدودیت‌های شفاف
+- جست‌وجوی آنلاین در این نسخه از iTunes Search API استفاده می‌کند؛ همه آهنگ‌ها پیش‌نمایش ندارند و پیش‌نمایش‌ها معمولاً ۳۰ ثانیه‌ای هستند.
+- این برنامه دانلودکننده آهنگ از سایت‌های ثالث نیست. برای پخش کامل باید فایل صوتی را قانونی در اختیار داشته باشید یا لینک مستقیم مجاز ارائه کنید.
+- میکس هوشمند در نسخه 1.1 الگوریتم محلی مبتنی بر تشابه متادیتاست، نه مدل هوش مصنوعی ابری.
+- پخش پس‌زمینه و کنترل‌های سیستم‌عامل در همه مرورگرهای موبایل تضمین‌شده نیست.
 
-- Local audio file playback (multiple selection and folder selection where supported)
-- Direct audio URL / stream entry
-- Playback controls, seek, volume, shuffle, repeat
-- Favorites, playlists, search, queue
-- Five-band Web Audio equalizer
-- Sleep timer, dark/light theme
-- JSON export/import of metadata and playlists
-- Responsive RTL interface and PWA service worker
+## Commit
+`feat: redesign MusicBox UI and add online music discovery`
 
-## Important limitations
-
-- Local file bytes are not uploaded or persisted across browser sessions. Re-select local files after reload. Metadata persistence and durable local media storage are planned next.
-- Online playback requires a direct, browser-accessible audio URL and CORS-compatible media where applicable. A normal webpage URL or protected streaming page will not work.
-- Spotify/Apple Music catalog access requires official APIs, authorization, and compliance with their terms. This project does not scrape or bypass DRM.
-- Equalizer support depends on browser Web Audio API support.
+See `CHANGELOG.md` for details.

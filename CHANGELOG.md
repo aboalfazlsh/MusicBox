@@ -1,0 +1,28 @@
+# Changelog
+
+## [1.1.0] - 2027-01-01
+
+### Added
+- New premium visual identity and custom app icon.
+- Online music search via iTunes Search API, preview playback and official source links.
+- Smart Mix playlist suggestions based on artist, album and title similarity.
+- Play-all action for playlists.
+- Persistent storage for online tracks and playlist metadata.
+
+### Improved
+- Redesigned color system, cards, navigation, player and mobile layout.
+- Improved playlist navigation on mobile: selecting a playlist now closes the sidebar and opens its content.
+- Improved playback queue navigation.
+- Updated PWA manifest and service-worker cache.
+
+### Fixed
+- Playlist sidebar remaining open after selecting a playlist on mobile.
+- Online tracks added by direct URL not being persisted after refresh.
+- Queue next-track behavior for queued playlists.
+
+### Removed
+- None.
+
+### Notes
+- Online discovery uses the public iTunes Search API and only offers previews where supplied by the catalog.
+- Smart Mix is a local metadata-based recommender, not cloud AI.
